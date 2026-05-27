@@ -7,7 +7,6 @@ import { LuFileStack } from "react-icons/lu";
 import { GrTechnology } from "react-icons/gr";
 import { SlBookOpen } from "react-icons/sl";
 import { GiStethoscope } from "react-icons/gi";
-
 import { useGetPublicProjectsQuery } from "../../api/endpoints/publicProjectsApi";
 
 const ProjectsPage = () => {
@@ -17,10 +16,9 @@ const ProjectsPage = () => {
   const [selectedCategory, setSelectedCategory] = useState("all");
   const [searchQuery, setSearchQuery] = useState("");
 
-  // 1) جلب المشاريع من API
+  // جلب المشاريع من API
   const { data: projectsFromApi, isLoading } = useGetPublicProjectsQuery();
 
-  // 2) fallback مؤقت
   const fallbackProjects = [
     {
       id: 1,
@@ -28,7 +26,7 @@ const ProjectsPage = () => {
       category: "تكنولوجي",
       team: "Green Panda",
       members: ["نصوح شاهين", "علي احمد"],
-      year: 2024,
+      year: 2024
     },
     {
       id: 2,
@@ -36,7 +34,7 @@ const ProjectsPage = () => {
       category: "تعليمي",
       team: "Green Panda",
       members: ["نصوح شاهين", "علي احمد"],
-      year: 2024,
+      year: 2024
     },
     {
       id: 3,
@@ -44,7 +42,7 @@ const ProjectsPage = () => {
       category: "تعليمي",
       team: "Green Panda",
       members: ["نصوح شاهين", "علي احمد"],
-      year: 2023,
+      year: 2023
     },
     {
       id: 4,
@@ -52,19 +50,30 @@ const ProjectsPage = () => {
       category: "طبي",
       team: "Green Panda",
       members: ["نصوح شاهين", "علي احمد"],
-      year: 2024,
+      year: 2024
     },
   ];
 
   const projects = projectsFromApi || fallbackProjects;
 
-  // 3) فلترة حسب سنة المعرض
-  const filteredByYear = exhibitionYear
-    ? projects.filter((p) => p.year === exhibitionYear)
-    : projects;
+ 
+  const getPageTitle = () => {
+    if (exhibitionYear) return `مشاريع معرض ${exhibitionYear}`;
+    return "جميع المشاريع";
+  };
 
-  // 4) فلترة حسب الفئة والبحث
-  const filteredProjects = filteredByYear.filter((project) => {
+
+  const getFilteredByContext = () => {
+    if (exhibitionYear) {
+      return projects.filter((p) => p.year === exhibitionYear);
+    }
+    return projects;
+  };
+
+  const filteredByContext = getFilteredByContext();
+
+  // الفلترة حسب الفئة والبحث
+  const filteredProjects = filteredByContext.filter((project) => {
     const matchCategory =
       selectedCategory === "all" || project.category === selectedCategory;
 
@@ -84,9 +93,10 @@ const ProjectsPage = () => {
   if (isLoading) return <p className="text-center mt-10">جاري التحميل...</p>;
 
   return (
-    <div className='container mt-20'>
+    <div className='container mt-20 dir-rtl text-right'>
+     
       <h2 className="text-xl font-bold mt-6 mb-4 text-main-color">
-        {exhibitionYear ? `مشاريع معرض ${exhibitionYear}` : "جميع المشاريع"}
+        {getPageTitle()}
       </h2>
 
       <div className="mt-4">

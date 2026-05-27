@@ -65,7 +65,7 @@ export default function ProjectsTable({ onOpenScheduleModal }) {
   };
 
   const openProjectDetails = (projectId) => {
-    navigate(`/projectinfo/${projectId}`);
+    navigate(`/admin/projects-details/${projectId}`);
   };
 
   // حالة التحميل

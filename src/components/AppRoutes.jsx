@@ -84,6 +84,9 @@ import AssignEvaluatorsPage from "../pages/Admin/AssignEvaluatorsPage";
 import ProjectsManagementPage from "../pages/Admin/ProjectsManagementPage";
 import CardRequestDetailsPage from "../pages/Admin/CardRequestDetailsPage";
 import ExhibitionManagementPage from "../pages/Admin/ExhibitionManagementPage";
+import LatestReviewPage from "../pages/Admin/LatestReviewPage";
+import AdminProjectsDetailsPage from "../pages/Admin/AdminProjectsDetailsPage";
+import GraduatedProjectsPage from "../pages/Admin/GraduatedProjectsPage";
 const AppRoutes = () => {
     const { roles } = useRole();
     const userNavOptions = buildUserNavOptions(roles);
@@ -243,7 +246,7 @@ const AppRoutes = () => {
       {/* صفحات مشتركة */}
       <Route path="/evaluationform" element={<EvaluationFormPage />} />
       <Route path="/notes" element={<NotesPage />} />
-      <Route path="/exhibition-card" element={<ExhibitionCardPage />} />
+      <Route path="/exhibition-card/:id" element={<ExhibitionCardPage />} />
       <Route path="/TeamRequestPage" element={<TeamRequestPage />} />
       <Route path="/AddworkshopPage" element={<AddWorkshopPage />} />
       <Route path="/projectinfo/:id" element={<ProjectInfoPage />} />
@@ -288,6 +291,9 @@ const AppRoutes = () => {
       <Route path="/messagespage" element={<MessagesPage />} />
       <Route path="/notificationspage" element={<NotificationsPage />} />
       <Route path="/projectspage" element={<ProjectsPage />} />
+      <Route path="/admin/latest-review/:id" element={<LatestReviewPage />} />
+      <Route path="/admin/projects-details/:id" element={<AdminProjectsDetailsPage />} />
+      <Route path="/admin/graduated-projects" element= {<GraduatedProjectsPage/>} />
       
       </Route>
       )}

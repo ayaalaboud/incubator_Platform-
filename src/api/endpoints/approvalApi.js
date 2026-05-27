@@ -2,20 +2,8 @@ import { apiSlice } from "../apiSlice";
 
 export const approvalApi = apiSlice.injectEndpoints({
   endpoints: (builder) => ({
-    
-    handleConsultationDecision: builder.mutation({
-      query: ({ id, action, reason = "" }) => ({
-        url: `/volunteers/consultations/${id}/decision/`,
-        method: "POST",
-        body: { 
-          action, // الباك إند يتوقع كلمة 'approve' أو 'reject'
-          reason
-        },
-      }),
 
-      invalidatesTags: ["Volunteers", "Approvals"], 
-    }),
-
+    // للمهام (Tasks)، المشاريع، الورشات... إلخ
     approveGeneral: builder.mutation({
       query: ({ type, id }) => ({
         url: `admin/${type}/${id}/approve/`,
@@ -24,10 +12,33 @@ export const approvalApi = apiSlice.injectEndpoints({
       invalidatesTags: ["Approvals"],
     }),
 
+    rejectGeneral: builder.mutation({
+      query: ({ type, id, reason }) => ({
+        url: `admin/${type}/${id}/reject/`,
+        method: "POST",
+        body: { reason },
+      }),
+      invalidatesTags: ["Approvals"],
+    }),
+
+    handleConsultationDecision: builder.mutation({
+      query: ({ id, decision, reason = "" }) => ({
+        url: `/volunteers/consultations/${id}/decision/`,
+        method: "POST",
+        body: { 
+          decision,
+          reason 
+        },
+      }),
+      invalidatesTags: ["Volunteers", "Approvals"], 
+    }),
+
   }),
 });
 
+
 export const {
-  useHandleConsultationDecisionMutation,
   useApproveGeneralMutation,
+  useRejectGeneralMutation,
+  useHandleConsultationDecisionMutation,
 } = approvalApi;
